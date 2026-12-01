@@ -6,7 +6,8 @@
 // ---- 読んだ記事（カードの裏に「どの記事の単語か」を出す） ----
 var ARTICLES = {
   // points は「記事の主張を英語で読む」ページ（なければ書かない）
-  a1: {paper:"The Japan News", topic:"カプセルトイ人気", title:"Capsule toy craze surges with market nearing ¥300 billion", points:"points-a1.html"}
+  a1: {paper:"The Japan News", topic:"カプセルトイ人気", title:"Capsule toy craze surges with market nearing ¥300 billion", points:"points-a1.html"},
+  a2: {paper:"The Japan News", topic:"AIエージェントと金融のルール", title:"U.K. watchdog delivers AI warning to Meta", points:"points-a2.html"}
 };
 
 // ---- 経済 ----
@@ -31,6 +32,28 @@ var ECON = [
  {w:"expand", ipa:"/ɪkˈspænd/", kana:"イクスパンド", m:"拡大する、広げる", ex:"The company plans to expand its business overseas.", ja:"その会社は海外へ事業を広げる計画だ", src:"a1"}
 ];
 
+// ---- テクノロジー ----
+var TECH = [
+ {w:"watchdog", ipa:"/ˈwɑːtʃdɔːɡ/", kana:"ワッチドーグ", m:"監視機関、お目付け役", ex:"The government watchdog checks whether companies follow the rules.", ja:"政府の監視機関は、会社がルールを守っているかを調べる", src:"a2"},
+ {w:"financial", ipa:"/faɪˈnænʃl/", kana:"ファイナンシャル", m:"金融の、お金に関する", ex:"Banks and insurance companies provide financial services.", ja:"銀行や保険会社は金融サービスを提供している", src:"a2"},
+ {w:"AI agent", ipa:"/ˌeɪ ˈaɪ ˈeɪdʒənt/", kana:"エイアイ エイジェント", m:"AIエージェント（人の代わりに作業をこなすAI）", ex:"An AI agent can book a hotel for you.", ja:"AIエージェントは、あなたの代わりにホテルを予約できる", src:"a2"},
+ {w:"urge", ipa:"/ɜːrdʒ/", kana:"アージ", m:"強く求める、強くすすめる", ex:"The teacher urged us to start studying early.", ja:"先生は私たちに、早めに勉強を始めるよう強くすすめた", src:"a2"},
+ {w:"launch", ipa:"/lɔːntʃ/", kana:"ローンチ", m:"（新しい商品・サービスを）始める、発売する", ex:"The company launched its new app in Japan last month.", ja:"その会社は先月、日本で新しいアプリの提供を始めた", src:"a2"},
+ {w:"refund", ipa:"/ˈriːfʌnd/", kana:"リーファンド", m:"払いもどし、返金", ex:"I asked the shop for a refund because the shoes were broken.", ja:"靴がこわれていたので、店に返金を求めた", src:"a2"},
+ {w:"personalized", ipa:"/ˈpɜːrsənəlaɪzd/", kana:"パーソナライズド", m:"一人ひとりに合わせた", ex:"The app gives personalized advice to each user.", ja:"そのアプリは、利用者一人ひとりに合わせたアドバイスをくれる", src:"a2"},
+ {w:"exempt", ipa:"/ɪɡˈzempt/", kana:"イグゼンプト", m:"（義務・規則などを）免除された　be exempt from 〜", ex:"Small shops are exempt from this new tax.", ja:"小さな店は、この新しい税を免除されている", src:"a2"},
+ {w:"regulation", ipa:"/ˌreɡjuˈleɪʃn/", kana:"レギュレイション", m:"規制、規則", ex:"New regulations on AI are being discussed around the world.", ja:"AIについての新しい規制が、世界中で話し合われている", src:"a2"},
+ {w:"grapple with", ipa:"/ˈɡræpl wɪð/", kana:"グラプル ウィズ", m:"（むずかしい問題に）取り組む", ex:"Many schools are grappling with how to use AI in class.", ja:"多くの学校が、授業でAIをどう使うかという問題に取り組んでいる", src:"a2"},
+ {w:"lucrative", ipa:"/ˈluːkrətɪv/", kana:"ルークラティヴ", m:"もうかる、利益の多い", ex:"Online shopping has become a lucrative business.", ja:"ネット通販はもうかる商売になった", src:"a2"},
+ {w:"regulator", ipa:"/ˈreɡjuleɪtər/", kana:"レギュレイター", m:"規制当局（ルールを作って守らせる役所）", ex:"Regulators want to protect people from risky products.", ja:"規制当局は、危険な商品から人々を守りたいと考えている", src:"a2"},
+ {w:"scrutinize", ipa:"/ˈskruːtənaɪz/", kana:"スクルートゥナイズ", m:"細かく調べる、精査する", ex:"The teacher scrutinized my report for mistakes.", ja:"先生は、私のレポートにまちがいがないか細かく調べた", src:"a2"},
+ {w:"consumer", ipa:"/kənˈsuːmər/", kana:"カンスーマー", m:"消費者（お金を払って物やサービスを使う人）", ex:"Consumers should read the rules before they pay.", ja:"消費者は、お金を払う前に規約を読むべきだ", src:"a2"},
+ {w:"mortgage", ipa:"/ˈmɔːrɡɪdʒ/", kana:"モーギッジ", m:"住宅ローン", ex:"My parents are still paying off the mortgage on our house.", ja:"両親は、家の住宅ローンをまだ返している", src:"a2"},
+ {w:"spokesperson", ipa:"/ˈspoʊkspɜːrsn/", kana:"スポウクスパースン", m:"広報担当者、報道官", ex:"A spokesperson for the company answered reporters' questions.", ja:"その会社の広報担当者が、記者の質問に答えた", src:"a2"},
+ {w:"license", ipa:"/ˈlaɪsns/", kana:"ライセンス", m:"免許、許可", ex:"You need a license to drive a car.", ja:"車を運転するには免許が必要だ", src:"a2"},
+ {w:"comply with", ipa:"/kəmˈplaɪ wɪð/", kana:"カンプライ ウィズ", m:"（法律・規則に）従う、守る", ex:"All companies must comply with the law.", ja:"すべての会社は法律に従わなければならない", src:"a2"}
+];
+
 // ================================================================
 //  テーマの一覧（トップに並ぶ順）
 //  新しい記事を読んだら：
@@ -43,5 +66,8 @@ var ECON = [
 var THEMES = [
   {id:"econ", icon:"💹", name:"経済", en:"ECONOMY", color:"navy",
    desc:"お金・会社・市場のニュースでよく出ることば",
-   words:ECON}
+   words:ECON},
+  {id:"tech", icon:"💻", name:"テクノロジー", en:"TECHNOLOGY", color:"blue",
+   desc:"AI・IT・インターネットのニュースでよく出ることば",
+   words:TECH}
 ];
