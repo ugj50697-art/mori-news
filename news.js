@@ -172,9 +172,11 @@ function initLesson(){
   var learned = loadLearned(L.id);
 
   document.body.classList.add("c-" + (L.color || "navy"));
-  document.title = L.name + "のことば ― 森のニュース単語帳";
+  // headline:true のテーマは記事の見出しそのものなので「のことば」をつけない
+  var label = L.headline ? L.name : L.name + "のことば";
+  document.title = label + " ― 森のニュース単語帳";
   document.getElementById("heroBadge").textContent = "森のニュース単語帳 ・ " + (L.en || "");
-  document.getElementById("heroTitle").innerHTML = esc(L.icon || "") + " " + esc(L.name) + "のことば";
+  document.getElementById("heroTitle").innerHTML = esc(L.icon || "") + " " + esc(label);
   document.getElementById("heroSub").textContent = (L.desc || "") + "。全" + TOTAL + "語。発音記号の横にカタカナの読み方つきだよ。";
   var arts = articlesOf(L);
   var listEl = document.getElementById("articleList");
